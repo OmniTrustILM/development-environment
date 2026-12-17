@@ -519,12 +519,10 @@ services:
       - timestamp-formatting-connector-standalone
       - all
 
-  pades-formatting-connector:
-    container_name: pades-formatting-connector
-    image: ilm-pades-formatting-connector
-    build:
-      context: ${ILM_SOURCES_BASE_DIR}/ades-formatting-connector
-      dockerfile: pades/Dockerfile
+  ades-formatting-connector:
+    container_name: ades-formatting-connector
+    image: ilm-ades-formatting-connector
+    build: ${ILM_SOURCES_BASE_DIR}/ades-formatting-connector
     restart: unless-stopped
     ports:
       - 8271:8080
@@ -534,7 +532,7 @@ services:
       timeout: 5s
       retries: 5
     profiles:
-      - pades-formatting-connector-standalone
+      - ades-formatting-connector-standalone
       - all
 
   webhook-notification-provider:
