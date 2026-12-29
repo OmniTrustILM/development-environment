@@ -126,22 +126,6 @@ services:
       - core
       - all
 
-  utils:
-    container_name: utils
-    image: ilm-utils
-    build: ${ILM_SOURCES_BASE_DIR}/utils-service
-    restart: unless-stopped
-    ports:
-      - 8110:8080
-    healthcheck:
-      test: wget -O - http://localhost:8080/health/liveness | grep -q '{"status":"UP"}'
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    profiles:
-      - all
-      - utils
-
   core:
     container_name: core
     image: hub.omnitrustregistry.com/ilm/core:develop-latest
